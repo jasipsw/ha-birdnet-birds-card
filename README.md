@@ -41,6 +41,12 @@ Tips from running one outdoors:
 - Protect it from wind and rain: the sound opening facing down, foam plus a furry windscreen, and shelter from
   direct wind.
 
+**Enclosure:** a ready-made printable housing for a XIAO ESP32 with an ICS-43434 microphone is the
+[Birdnet-go esp32 microphone housing](https://makerworld.com/en/models/2652748-birdnet-go-esp32-microphone-housing)
+by user_751164166 on MakerWorld (download and print it from there; its licence doesn't allow re-sharing the
+files). An enclosure of our own, with carriers for both round and rectangular microphone boards, will be added
+to this repository once it has been printed and tested.
+
 ## 1. Connect BirdNET-Go to Home Assistant
 
 BirdNET-Go publishes its detections over MQTT, and Home Assistant creates the sensors for you.
