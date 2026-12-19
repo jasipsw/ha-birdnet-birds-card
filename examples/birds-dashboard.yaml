@@ -1,0 +1,52 @@
+# Birds dashboard: the card on the first tab, its settings on a second tab.
+# Paste into a new dashboard's Raw configuration editor (pencil → ⋮ → Raw configuration editor).
+# Then click the card's pencil to set your own title, links and species to hide.
+views:
+  - title: Birds
+    path: birds
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:birdnet-birds-card
+            title: Recent birds
+            count: 5
+            hours: 48
+            threshold_entity: input_number.birdnet_minimum_confidence
+            exclude:
+              - Harbor Seal
+            grid_options:
+              columns: full
+
+  - title: Settings
+    path: settings
+    icon: mdi:cog
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Birds
+          - type: markdown
+            content: >-
+              **Minimum confidence for the Birds list.** BirdNET gives every detection a
+              confidence score: how sure it is that the sound was that species. Detections
+              scoring below this value are left out of the Birds tab. Raise it if wrong birds
+              show up (wind, rain and traffic can fool it); lower it to see more, less certain
+              detections. It only changes what this dashboard shows, not what BirdNET-Go records.
+          - type: tile
+            entity: input_number.birdnet_minimum_confidence
+            name: Minimum confidence
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: full
+          - type: markdown
+            content: >-
+              **Everything else** (title, number of birds, species to hide, Wikipedia language
+              and link buttons) is set in the card itself: on the Birds tab, click the pencil
+              (✏️), then the card.
