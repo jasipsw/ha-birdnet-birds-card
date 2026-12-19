@@ -86,7 +86,8 @@ HACS adds the card to your dashboard resources and tells you about future update
 
 ### Manually
 
-1. Download `birdnet-birds-card.js` from the [latest release](https://github.com/jasipsw/ha-birdnet-birds-card/releases).
+1. Download [`dist/birdnet-birds-card.js`](https://github.com/jasipsw/ha-birdnet-birds-card/raw/main/dist/birdnet-birds-card.js)
+   (or the same file from the [latest release](https://github.com/jasipsw/ha-birdnet-birds-card/releases)).
 2. Copy it into the `www` folder in your Home Assistant configuration folder (create `www` if it doesn't exist).
    If you just created the folder, restart Home Assistant.
 3. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter
