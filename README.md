@@ -19,6 +19,28 @@ It updates on its own whenever BirdNET-Go hears a new bird.
   **MQTT** integration set up in Home Assistant
 - [HACS](https://hacs.xyz) (recommended), or the ability to copy one file into your Home Assistant `www` folder
 
+## A microphone for BirdNET-Go
+
+Any audio source BirdNET-Go can read works, such as a security camera's audio stream. For better results, a
+dedicated outdoor microphone helps a lot: camera microphones pick up wind, waves and traffic.
+
+[**BirdNETMic**](https://github.com/Sukecz/esp32-birdnet-mic) by @Sukecz is an open-source firmware that turns
+a small Seeed XIAO ESP32 board and an I2S or PDM microphone into a Wi-Fi microphone that BirdNET-Go connects to
+over RTSP. It has a web flasher, a settings page and wiring diagrams. In BirdNET-Go, add it under
+**Settings → Audio → Streams** with the address shown on the microphone's own page, for example
+`rtsp://<microphone IP address>:8554/audio1`.
+
+Tips from running one outdoors:
+
+- On the microphone's settings page, choose the right **Microphone format** for your board (e.g. *Philips I2S*
+  for an ICS-43434 or INMP441), set the **high-pass filter** to about 150 Hz, and turn **noise reduction off**.
+  BirdNET identifies birds better from unprocessed audio, and a high cut-off removes the lower parts of many calls.
+- Give the microphone a fixed IP address in your router, so BirdNET-Go's stream address keeps working.
+- If the microphone's *Stream health* shows climbing **TCP stalls** or **buffer drops**, the Wi-Fi link can't
+  keep up. The XIAO ESP32-C5 can use 5 GHz Wi-Fi, which is often far less crowded than 2.4 GHz.
+- Protect it from wind and rain: the sound opening facing down, foam plus a furry windscreen, and shelter from
+  direct wind.
+
 ## 1. Connect BirdNET-Go to Home Assistant
 
 BirdNET-Go publishes its detections over MQTT, and Home Assistant creates the sensors for you.
@@ -147,6 +169,7 @@ birdnet_link_text: BirdNET-Go
 - Bird identification by [BirdNET](https://birdnet.cornell.edu/) (K. Lisa Yang Center for Conservation
   Bioacoustics, Cornell Lab of Ornithology, and Chemnitz University of Technology), run locally by
   [BirdNET-Go](https://github.com/tphakala/birdnet-go)
+- Wi-Fi microphone firmware: [BirdNETMic](https://github.com/Sukecz/esp32-birdnet-mic) by @Sukecz (MIT licence)
 - Photos and descriptions from [Wikipedia](https://www.wikipedia.org/), under their respective licences
   (each one links to its article)
 
