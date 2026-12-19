@@ -4,6 +4,8 @@ A dashboard card that shows the birds [BirdNET-Go](https://github.com/tphakala/b
 recently: the latest one large, with a photo and description from Wikipedia, and the few before it as a list.
 It updates on its own whenever BirdNET-Go hears a new bird.
 
+![BirdNET Birds Card showing the latest bird with a Wikipedia photo and description, and the previous four birds as a list](images/card.png)
+
 - Works with every BirdNET-Go audio stream (camera, microphone, …), and shows which one heard each bird
 - Photos and descriptions from Wikipedia, in your language, looked up by scientific name
 - Adjustable minimum confidence, optionally from a slider on your dashboard
